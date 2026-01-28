@@ -5,7 +5,32 @@ using namespace std;
 
 // Function Prototypes
 int getMenuChoice();
+void displayBalance(double amount){
+    cout << "Amount in bank: ";
+    cout << amount << endl;
+}
 
+double depositByValue(double balance, double amount){
+    balance = balance + amount;
+    return balance;
+}
+
+double& depositByReference(double& balance, double amount){
+    balance = balance + amount;
+    return balance;
+}
+
+double& withdrawByReference(double& balance, double amount){
+    if (balance - amount <= 0){
+        cout << "withdrew $";
+        cout << balance << endl;
+        balance = 0;
+    }
+    else {
+        balance = balance - amount;
+    }
+    return balance;
+}
 
 // Driver 
 // ** DO NOT MODIFY **
